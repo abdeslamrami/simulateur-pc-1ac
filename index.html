@@ -1195,7 +1195,7 @@ exoSet(3,'cons',[
  fig:function(t){var d=3*Math.sin(t/600);return becher(200,70,280,230,.72)+C(340,148+d,26,'#f4f2ea',ENC,2)+PA('M326 140Q340 130 354 140','none',1,'none')+T(340,335,'boule en polystyrène dans l’eau',{c:'ts'})+T(540,150,'ρeau = 1,0 g/cm³',{c:'ts',a:'start'})+T(540,172,'ρpoly = 0,03 g/cm³',{c:'ts',a:'start'})}},
 {t:'Masse volumique de l’eau salée',q:'Une expérience mesure la masse et le volume d’une quantité d’eau salée (éprouvette et balance ci-dessous). On veut déterminer la masse volumique de l’eau salée.\n1. Noter le volume de l’eau salée. 2. Noter la masse de l’eau salée. 3. Calculer la masse volumique de l’eau salée.',
  steps:['Volume : le niveau de l’éprouvette est à 100 mL, soit V = 100 cm³.','Masse : la balance affiche m = 118,0 g.','ρ = m / V = 118,0 g / 100 cm³ = 1,18 g/cm³ (= 1180 kg/m³).'],rep:'ρ(eau salée) = 1,18 g/cm³.\n(Valeurs lues sur un schéma illustratif.)',src:'Livret, p. 38',
- fig:function(){return eprouvette(130,100,150,5)+R(330,180,230,120,'url(#gPanel)',ENC,10,2)+R(360,200,170,44,'#c4d3a6','#161513',4,2)+T(445,232,'118,0 g',{s:22,b:1,f:'#1f1e1d'})+T(445,275,'balance électronique',{c:'ts'})+T(170,345,'éprouvette graduée',{c:'ts',s:11})}}
+ fig:function(){return eprouvette(130,100,150,5)+R(330,180,230,120,'url(#gPanel)',ENC,10,2)+R(360,200,170,44,'#c4d3a6','#161513',4,2)+T(445,232,'118,0 g',{s:22,b:1,f:'#1f1e1d'})+T(445,275,'balance électronique',{c:'ts'})+T(190,345,'éprouvette graduée',{a:'start',c:'ts',s:11})}}
 ]);
 
 /* ---------- Chapitre 4 ---------- */
@@ -1758,5 +1758,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var h='';for(var j=min;j<=max;j++)h+='<span style="display:block;width:'+(max-min>14?3:7)+'px;height:4px;border-radius:2px;background:'+(j<=v?'#378ADD':'rgba(120,120,120,.4)')+'"></span>';
   tk.innerHTML=h}}
  setInterval(upd,200)})();
+</script>
+<style>html.tab .ctl label,html.tab .ctl select,html.tab .mt{font-size:17px}html.tab #pmt{font-size:18px}html.tab #pmt *{line-height:1.4}</style>
+<script>
+/* mode tableau : PagePréc./PageSuiv. (télécommande) ou flèches haut/bas = étape */
+document.addEventListener('keydown',function(e){
+ var d={PageDown:1,PageUp:-1,ArrowDown:1,ArrowUp:-1}[e.key],h=document.documentElement.classList;
+ if(!d||e.altKey||e.ctrlKey||e.metaKey||!(h.contains('tab')||h.contains('pres'))||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ var els=document.querySelectorAll('input[type=range][id^=in_]');
+ for(var i=0;i<els.length;i++){var el=els[i],l=el.parentNode.querySelector('label');
+  if(!l||l.textContent.indexOf('Étape')!==0||!el.offsetParent)continue;
+  e.preventDefault();el.value=+el.value+d*(+el.step||1);el.dispatchEvent(new Event('input',{bubbles:true}));return}
+});
 </script>
 </body></html>
