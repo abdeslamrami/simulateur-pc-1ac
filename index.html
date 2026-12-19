@@ -973,7 +973,7 @@ ret:['Unicité des tensions en dérivation.','Additivité des tensions en série
 draw:function(S,V,t){var serie=V.x==='serie',G=V.G,a=serie?G*V.p/100:G,b=serie?G-a:G,s;
  if(serie)s=fil('M320 60H110V220H570V60H360')+pile(340,60)+lampe(230,220,a/8,'')+lampe(450,220,b/8,'')+fil('M170 220V310H290V220M390 220V310H510V220')+appareil(230,310,'V₁','')+appareil(450,310,'V₂','')+T(230,185,'U₁ = '+(V.c?'?':fr(a,2)+' V'),{b:1})+T(450,185,'U₂ = '+fr(b,2)+' V',{b:1})+courant([[320,60],[110,60],[110,220],[570,220],[570,60],[360,60]],t,.5);
  else s=noeud(t,300,300)+T(450,165,'U₁ = '+(V.c?'?':fr(a,2)+' V'),{b:1})+T(450,265,'U₂ = '+fr(b,2)+' V',{b:1});
- s+=T(340,14,'UG = '+fr(G,2)+' V',{b:1,f:'var(--ta)'});
+ s+=T(540,30,'UG = '+fr(G,2)+' V',{b:1,f:'var(--ta)'});
  return{svg:s,m:[['UG',fr(G,2)+' V'],['U₁',V.c?'?':fr(a,2)+' V'],['U₂',fr(b,2)+' V']],st:V.c?['Appliquez la loi qui convient.','info']:[serie?'Additivité : '+fr(a,2)+' + '+fr(b,2)+' = '+fr(G,2)+' V.':'Unicité : UG = U₁ = U₂ = '+fr(G,2)+' V.','ok']}}});
 var ECL={serie:['Deux lampes en série',.35,.35,'I = I₁ = I₂ et U₁ = U₂ : même éclat.'],deriv:['Deux lampes en dérivation',1,1,'UG = U₁ = U₂ et I₁ = I₂ : même éclat.'],mixte:['L₂ en série avec (L₁ // moteur)',.12,.75,'I₂ = I₁ + IM donc I₂ > I₁, puis U₂ > U₁ : L₂ brille plus que L₁.']};
 act({id:'t2c3t3',ch:10,page:32,title:'Tâche 3 · Expliquer l’éclat des lampes',desc:'Les lampes sont identiques : on explique leur éclat par les lois (éclats illustratifs).',
@@ -1532,7 +1532,7 @@ function recipient(nom,y){
  return P('M144 '+y+'H214V314H144Z',eau)+P('M130 36Q142 38 142 50V316H216V36',verre)+P('M142 316L120 334H238L216 316Z','fill="var(--bg)" stroke="var(--tp)" stroke-width="2.5" stroke-linejoin="round"')}
 function lecture(g,e){var u=g[1],mn=g[2],mx=g[3],M=g[4],n=g[5],v=g[6],d=M/n,th=u==='°C',k=260/(mx-mn),Y=function(a){return 310-(a-mn)*k},s=txt(25,g[0]),a;
  var last=Math.floor((v-mn)/M+1e-9)*M+mn,nb=Math.round((v-last)/d);
- if(th)s+=R(120,Y(mx)-10,36,310-Y(mx)+14,'none','var(--tp)',18,2)+R(122,Y(v),32,310-Y(v)+2,'#d9363e','none',0,0)+T(176,42,u,{s:15,b:1});
+ if(th)s+=R(120,Y(mx)-10,36,310-Y(mx)+14,'none','var(--tp)',18,2)+R(122,Y(v),32,310-Y(v)+2,'#d9363e','none',0,0)+T(138,26,u,{s:15,b:1});
  else s+=recipient(g[0],Y(v))+T(/Verre/.test(g[0])?285:265,48,u,{s:15,b:1});
  for(a=0;a<=Math.round((mx-mn)/d);a++){var val=mn+a*d,big=a%n===0;s+=L(th?156:170,Y(val),th?(big?176:166):(big?195:184),Y(val),'var(--tp)',big?2:1);if(big)s+=T(th?182:200,Y(val)+4,fr(val),{a:'start',s:12})}
  if(e>=1){s+=T(290,110,'1 division = '+M+' ÷ '+n+' = '+fr(d)+' '+u,{a:'start',s:18,b:1,f:'var(--ta)'})}
